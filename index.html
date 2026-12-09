@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Glitter Nails</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Glitter Nails">
+<meta name="theme-color" content="#e7457f">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#fff}
+  .notch{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:linear-gradient(120deg,#f8a5c6,#e7457f 45%,#c2185b)}
+  iframe{position:fixed;left:0;right:0;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);width:100%;height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));border:0;background:#fff7fb}
+  .wait{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:54px;background:#fff7fb;transition:opacity .3s}
+</style>
+</head>
+<body>
+<div class="notch"></div>
+<div class="wait" id="wait">💅</div>
+<iframe id="app" allow="clipboard-write"></iframe>
+<script>
+  // ↓↓↓ כאן מדביקים את הקישור של הבורד מ-Apps Script (נגמר ב-/exec) ↓↓↓
+  var APP_URL = 'PASTE_APPS_SCRIPT_URL_HERE';
+
+  var t = '';
+  try { t = localStorage.getItem('gn_token') || ''; } catch (e) {}
+  var f = document.getElementById('app');
+  f.onload = function () { var w = document.getElementById('wait'); w.style.opacity = 0; setTimeout(function () { w.remove(); }, 300); };
+  f.src = APP_URL + (t ? '?t=' + encodeURIComponent(t) : '');
+
+  window.addEventListener('message', function (e) {
+    if (!/^https:\/\/[\w.-]+\.googleusercontent\.com$/.test(e.origin)) return;
+    if (!e.data || e.data.gnToken === undefined) return;
+    try {
+      if (e.data.gnToken) localStorage.setItem('gn_token', e.data.gnToken);
+      else localStorage.removeItem('gn_token');
+    } catch (err) {}
+  });
+</script>
+</body>
+</html>
