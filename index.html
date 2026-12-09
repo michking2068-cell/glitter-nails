@@ -6,22 +6,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Glitter Nails">
-<meta name="theme-color" content="#e7457f">
+<meta name="theme-color" content="#F0EFEA">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-  html,body{margin:0;height:100%;overflow:hidden;background:#fff}
-  .notch{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:linear-gradient(120deg,#f8a5c6,#e7457f 45%,#c2185b)}
-  iframe{position:fixed;left:0;right:0;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);width:100%;height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));border:0;background:#fff7fb}
-  .wait{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:54px;background:#fff7fb;transition:opacity .3s}
+  html,body{margin:0;height:100%;overflow:hidden;background:#F0EFEA}
+  iframe{position:fixed;left:0;right:0;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);width:100%;height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));border:0;background:#F0EFEA}
+  .wait{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#F0EFEA;transition:opacity .3s}
+  .wait img{width:min(240px,62vw);animation:p 1.2s ease-in-out infinite}
+  @keyframes p{50%{transform:scale(1.06)}}
 </style>
 </head>
 <body>
-<div class="notch"></div>
-<div class="wait" id="wait">💅</div>
+<div class="wait" id="wait"><img src="logo.png" alt="glitter nails"></div>
 <iframe id="app" allow="clipboard-write"></iframe>
 <script>
   // ↓↓↓ כאן מדביקים את הקישור של הבורד מ-Apps Script (נגמר ב-/exec) ↓↓↓
